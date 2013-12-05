@@ -113,6 +113,29 @@ It's important to understand that during the selection the selection state of th
 
 With the current patches we are also setting the selection state for the `RenderRegions`. Otherwise it could happen that `RenderBody` has only `SelectionStart` if the selection starts outside any region but ends inside a region. Marking the region as `SelectionEnd` causes that the body's state is `SelectionBoth`.
 
+### Gaps filling algorithm
+
+As you probably know in WebKit/Blink the selection not only highlights the selected text but it also fill some gaps on the top, left and right zones of the selected content (extending the hightailing beyond the text). Something similar to what a desktop editor usually do during selection.
+
+The algorithm doing the gaps filling is quite complex, but we'll try to summarize it here.
+
+Everything starts in `RenderView::setSelection()` when `RenderBlockSelectionInfo` objects are instantiated and `RenderBlock::selectionGapRectsForRepaint()` is called.
+
+            RenderBlock* cb = o->containingBlock();
+            while (cb && !cb->isRenderView()) {
+                OwnPtr<RenderBlockSelectionInfo>& blockInfo = newSelectedBlocks.add(cb, nullptr).iterator->value;
+                if (blockInfo)
+                    break;
+                blockInfo = adoptPtr(new RenderBlockSelectionInfo(cb));
+                cb = cb->containingBlock();
+            }
+
+Basically the core is in `RenderBlock::selectionGaps()` which depending on the children will call `RenderBlock::inlineSelectionGaps()` and `RenderBlock::blockSelectionGaps()` accordingly.
+
+Briefly the algorithm calculate the gaps for a `RenderBlock` and then navigate through its siblings till reach some node marked as `SelectionNone` (or there're no more sibling nodes).
+
+So, when a `RenderBlockSelectionInfo` gaps for this object and its siblings are calculated. Then `RenderBlockSelectionInfo` for it's containing block is created too (till we reach the `RenderView`).
+
 ## Known issues
 
 * **Gaps filling: Regions with auto height**
