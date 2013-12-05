@@ -6,9 +6,9 @@ Here you can find a set of experimental patches trying to fix the selection in d
 
 Following example using breaks it seems to be working as expected: http://people.igalia.com/mrego/css/gaps/simple.html
 
-## Known issues:
+## Known issues
 
-## Regions with auto height
+### Regions with auto height
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-1.html
 
@@ -20,20 +20,20 @@ Following example using breaks it seems to be working as expected: http://people
 
   Maybe it's needed to do improve it, as actually it's subtracting 1 and it should follow the same style than position for point patch and use `LayoutUnit::setRawValue()` (see [here](http://trac.webkit.org/browser/trunk/Source/WebCore/rendering/RenderRegion.cpp?rev=159057#L89)).
 
-## 1 region with 2 flow threads
+### 1 region with 2 flow threads
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-2.html
 
   It works fine, but there's a small issue if you do it manually and select from _word1_ to _word2_. It can be related to position for point and where focus of selection is set in that moment.
 
-## Nested regions
+### Nested regions
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-3.html
 
-## Render flow with several blocks between breaks
+### Render flow with several blocks between breaks
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-4.html
 
-## Render flow without breaks
+### Render flow without breaks
 
   Examples: http://people.igalia.com/mrego/css/gaps/simple-fail-5.html (using `BR` elements to force the positions of _words_) and http://people.igalia.com/mrego/css/gaps/simple-fail-6.html
