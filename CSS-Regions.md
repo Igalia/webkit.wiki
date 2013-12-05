@@ -71,9 +71,9 @@ The core of the selection's algorithm is in `RenderView::setSelection()`. Which 
 
 In the case of regions, _start_ and _end_ can be in a region (they'll be a node inside the flow thread) or not. On top of that, for example, _start_ can be out of any region and _end_ inside a region which make things more complicated. As you can see in the **render tree** it could not be direct to go from _start_ to _end_ depending on where they are.
 
-There're different use cases that will be explained bellow.
+There're different use cases that will be explained bellow:
 
-### Selection starts inside a region and ends in a different region (select from _word3_ to _word5_)
+* **Selection starts inside a region and ends in a different region (select from _word3_ to _word5_)**
 
   For example you start the selection in _word3_ (`0x8bf160`) which is in _region2_ (`0x8c2200`).
 
@@ -85,7 +85,7 @@ There're different use cases that will be explained bellow.
 
   Finally, it'll keep using `RenderObject::nextInPreOrder()` till get _word5_ (`0x8bf8c0`) which is inside _region3_ (`0x8c32a0`).
 
-### Selection starts outside a region and ends outside a region (select from _word2_ to _word4_)
+* **Selection starts outside a region and ends outside a region (select from _word2_ to _word4_)**
 
   The idea is the same, you start the selection in _word2_ (`0x8c1840`) and you use `RenderObject::nextInPreOrder()` to explore the following objects.
 
@@ -93,7 +93,7 @@ There're different use cases that will be explained bellow.
 
   Again once it gets the last node of the region, `SPAN` (`0x8bf240`), it moves back to the "regular" **render tree**. And it'll continue through `DIV` (`0x8c1d00`) till _word4_ (`0x8c2a00`).
 
-### Selection starts outside a region and ends inside a region (select from _word2_ to _word3_)
+* **Selection starts outside a region and ends inside a region (select from _word2_ to _word3_)**
 
   Again it follows the same rule, you start the selection in _word2_ (`0x8c1840`) and use `RenderObject::nextInPreOrder()` until you reach a region, _region2_ (`0x8c2200`).
 
@@ -103,7 +103,7 @@ There are more possible cases, but the algorithm always follow the same rule and
 
 ## Known issues
 
-### Gaps filling: Regions with auto height
+* **Gaps filling: Regions with auto height**
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-1.html
 
@@ -115,21 +115,21 @@ There are more possible cases, but the algorithm always follow the same rule and
 
   Maybe it's needed to do improve it, as actually it's subtracting 1 and it should follow the same style than position for point patch and use `LayoutUnit::setRawValue()` (see [here](http://trac.webkit.org/browser/trunk/Source/WebCore/rendering/RenderRegion.cpp?rev=159057#L89)).
 
-### Gaps filling: 1 region with 2 flow threads
+* **Gaps filling: 1 region with 2 flow threads**
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-2.html
 
   It works fine, but there's a small issue if you do it manually and select from _word1_ to _word2_. It can be related to position for point and where focus of selection is set in that moment.
 
-### Gaps filling: Nested regions
+* **Gaps filling: Nested regions**
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-3.html
 
-### Gaps filling: Render flow with several blocks between breaks
+* **Gaps filling: Render flow with several blocks between breaks**
 
   Example: http://people.igalia.com/mrego/css/gaps/simple-fail-4.html
 
-### Gaps filling: Render flow without breaks
+* **Gaps filling: Render flow without breaks**
 
   Examples: http://people.igalia.com/mrego/css/gaps/simple-fail-5.html (using `BR` elements to force the positions of _words_) and http://people.igalia.com/mrego/css/gaps/simple-fail-6.html
 
