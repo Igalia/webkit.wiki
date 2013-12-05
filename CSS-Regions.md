@@ -101,6 +101,18 @@ There're different use cases that will be explained bellow:
 
 There are more possible cases, but the algorithm always follow the same rule and previous examples should be enough to get the idea.
 
+It's important to understand that during the selection the selection state of the different `RenderObjects` is set to one of the following values (directly extracted from `RenderObject` code):
+
+    enum SelectionState {
+        SelectionNone, // The object is not selected.
+        SelectionStart, // The object either contains the start of a selection run or is the start of a run
+        SelectionInside, // The object is fully encompassed by a selection run
+        SelectionEnd, // The object either contains the end of a selection run or is the end of a run
+        SelectionBoth // The object contains an entire run or is the sole selected object in that run
+    };
+
+With the current patches we are also setting the selection state for the `RenderRegions`. Otherwise it could happen that `RenderBody` has only `SelectionStart` if the selection starts outside any region but ends inside a region. Marking the region as `SelectionEnd` causes that the body's state is `SelectionBoth`.
+
 ## Known issues
 
 * **Gaps filling: Regions with auto height**
