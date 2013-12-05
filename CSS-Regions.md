@@ -7,7 +7,7 @@ Here you can find a set of experimental patches trying to fix the selection in d
 Following example using breaks it seems to be working as expected: http://people.igalia.com/mrego/css/gaps/simple.html
 
 
-## Algorithm
+## Selection algorithm
 
 The idea of the algorithm is try to flatten the **render tree**, making ``RenderFlowThread`` objects transparent to navigation of the **render tree** during the selection.
 
