@@ -37,3 +37,5 @@ Following example using breaks it seems to be working as expected: http://people
 ### Render flow without breaks
 
   Examples: http://people.igalia.com/mrego/css/gaps/simple-fail-5.html (using `BR` elements to force the positions of _words_) and http://people.igalia.com/mrego/css/gaps/simple-fail-6.html
+
+  The problem here seems to be that `RenderBlock::selectionGaps()` method travel all siblings looking for nodes marked as `SelectionEnd` or `null`. Like the selection ends in _word4_ which is out of the `RenderFlowThread`, it selects the whole `RenderFlowThread`.
