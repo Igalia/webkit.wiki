@@ -1,0 +1,15 @@
+# About this mirror
+
+This is an **unofficial** mirror of the WebKit source code repository containing the [WebKitGTK+](http://www.webkitgtk.org/) stable braches. 
+If you're looking for the master branch then use the official repository: you don't need this one.
+
+If you're looking for the WebKitGTK+ stable branches you can checkout any of [webkit-2.x](https://github.com/Igalia/webkit/branches).
+
+The stable branches have been created from [svn.webkit.org](https://svn.webkit.org/repository/webkit/) using `git-svn`. See the pages about the individual branches for more information:
+
+* https://trac.webkit.org/wiki/WebKitGTK/2.12.x
+* https://trac.webkit.org/wiki/WebKitGTK/2.10.x
+* https://trac.webkit.org/wiki/WebKitGTK/2.8.x
+* ...
+
+Note that this repository is usually updated when there's a release and **not** automatically, so use `git-svn rebase` after checking out a branch to get the latest changes.
