@@ -8,6 +8,7 @@ If you're looking for the WebKitGTK stable branches you can checkout any of [web
 
 The stable branches have been created from [svn.webkit.org](https://svn.webkit.org/repository/webkit/) using `git-svn`. See the pages about the individual branches for more information:
 
+* https://trac.webkit.org/wiki/WebKitGTK/2.32.x
 * https://trac.webkit.org/wiki/WebKitGTK/2.30.x
 * https://trac.webkit.org/wiki/WebKitGTK/2.28.x
 * https://trac.webkit.org/wiki/WebKitGTK/2.26.x
